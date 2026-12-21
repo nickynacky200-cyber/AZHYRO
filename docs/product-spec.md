@@ -2,235 +2,110 @@
 
 **Tagline:** Every year leaves a story.  
 **Product owner:** Nexxo Tech  
-**MVP:** Personal Wrapped 2026  
-**Target launch:** December 30, 2026 (ambitious target, not a quality guarantee)
+**Flagship:** Personal Wrapped 2026  
+**Target launch:** December 30, 2026 (ambitious target; quality and release gates take priority)
 
 ## 1. Product vision
-AZHYRO turns a person's own reflections about a year into a polished, personal, story-led recap. It is not a social network and should not require users to publish anything. The experience should feel like a premium editorial story: expressive typography, cinematic transitions, rich gradients and thoughtful pacing.
+AZHYRO is a personal storytelling studio. It turns user-provided reflections, memories, milestones and photos into a polished, editable recap. The long-term signature experience is a cinematic slideshow video with real environments, motion, music and optional narration. AZHYRO is not a social network and sharing is never mandatory.
 
-## 2. Audience and core promise
-Anyone who wants to reflect on their year and create a recap worth keeping or sharing. The core promise is to transform user-provided information into a coherent visual story without fabricating personal facts.
+## 2. Audience and promise
+Anyone who wants to reflect on a year and create a recap worth keeping or sharing. Story content must be grounded only in information the user supplies. Never fabricate memories, people, statistics, achievements, emotions or events.
 
 ## 3. Brand and visual direction
-- Premium dark interface with midnight backgrounds.
-- Violet/purple, pink and coral/orange accents and gradients.
-- Glass-like surfaces used with restraint; clear contrast and readable type.
-- Editorial layouts, large typography, soft glow and cinematic transitions.
-- Responsive mobile-first layout; no horizontal overflow.
-- Recap slides are portrait 9:16, designed at 1080 × 1920 for export.
-- Five initial themes: Electric, Golden Hour, Midnight, Soft Memories and Pop Culture.
+- Premium dark interface with restrained violet, purple, pink, coral and warm-gold accents.
+- The editor UI may use dark glass surfaces; the generated story must not be limited to flat colour backgrounds.
+- Story scenes should use real photographic environments: forests, rivers, waterfalls, lakes, beaches, oceans, mountains, valleys, deserts, cities, rainy streets, mist, sunrise/sunset and night skies.
+- Prefer subtle cinematic camera movement, parallax and optimised living-environment loops where they materially improve the scene.
+- Keep text readable using local contrast overlays, not opaque flat-colour cards by default.
+- Responsive mobile-first layout; avoid horizontal overflow and respect reduced-motion preferences.
+- Initial visual themes: Electric, Golden Hour, Midnight, Soft Memories and Pop Culture. Themes coordinate typography, grading, overlays and motion; they do not force plain backgrounds.
 
-## 4. MVP scope
+## 4. Confirmed product decisions
+### Video output
+- MP4 video is the primary future export.
+- Also provide an animated preview and individual PNG slide exports.
+- Support vertical 9:16, square 1:1 and landscape 16:9.
+- Determine duration intelligently from content and slide count, with user controls in the editor.
+- Target 1080p / 30 FPS for standard output; provide a lighter preview. 4K is a future premium possibility, not a launch promise.
+- Never claim an export succeeded until the resulting file is available and validated.
 
-### Included
-- Personal Wrapped 2026 only.
-- Guest-first flow; no mandatory registration.
-- Guided questionnaire and full-form questionnaire.
-- Autosaved local draft, back/skip controls, progress and lossless mode switching.
-- Optional questions and conditional follow-ups.
-- Deterministic story generation based only on supplied answers.
-- 5–20 user-selected slides, with chapter selection based on available content.
-- Five themes and both photo/no-photo modes.
-- Instant generation and cinematic presentation mode using the same story engine.
-- Full-screen preview and editing.
-- Edit text, change theme, add/hide/reorder slides, regenerate a slide from existing answers, and add/replace/crop/remove photos.
-- Individual and batch PNG export.
-- Native share / WhatsApp share where supported, plus download and copy-link fallbacks.
-- Private-by-default data handling; public sharing only after explicit opt-in.
-- Basic privacy, terms, about, FAQ and editions pages.
+### Music and audio
+- Support user-uploaded audio and a curated built-in library of tracks AZHYRO has permission to distribute or stream for this purpose.
+- One main track by default, with optional chapter-specific tracks.
+- Automatic beat detection/synchronisation is the default; advanced editor offers manual timing and transition controls.
+- Include trim, preview, volume, fade-in/fade-out and narration/music mixing.
+- Validate formats, file sizes and duration. Do not bypass DRM or extract music from streaming services.
+- Users must confirm they have rights to music they upload. Built-in tracks require documented licences and usage restrictions.
 
-### Not in December MVP
-- Friendship Wrapped, Relationship Wrapped, Creator Wrapped and Business Wrapped.
-- Video export.
-- Mandatory accounts, paid plans, subscriptions or Paystack checkout.
-- AI-generated personal facts or AI-dependent generation.
-- Public profiles, feeds, likes, comments or social-network features.
-- Any feature that cannot be completed and tested safely before launch.
+### Motion and scenes
+- Offer both cinematic motion (slow zoom, pan, parallax, lighting) and energetic social styles (faster cuts, typography and beat-aware transitions).
+- Real photographic backgrounds and short optimised video loops; scene choices may be automatically matched to story chapters.
+- Users can accept automatic scenes, customise each scene or apply one environment throughout.
+- Background library launches curated and grows over time. Core launch library is free; exclusive premium collections may be introduced later.
+- Environmental motion should be optional or reduced when accessibility/performance settings require it.
 
-## 5. User journey
-1. Visitor lands on the homepage and understands the product.
-2. Visitor selects Create My 2026 Wrapped.
-3. Visitor chooses guided or full-form questionnaire.
-4. Visitor answers any questions they wish; they can skip optional prompts.
-5. Draft is autosaved locally and survives navigation/reload where browser storage permits.
-6. Visitor chooses photo/no-photo mode, theme and slide count (5–20).
-7. Engine validates and normalises answers, detects available content, selects suitable chapters and builds slides.
-8. Visitor chooses instant or cinematic presentation.
-9. Visitor previews and edits the recap.
-10. Visitor exports PNGs or explicitly creates a shareable link.
-11. Visitor can revoke a public link and delete their recap data where stored.
+### Editing
+- Hybrid editor: approachable simple editor by default, advanced timeline available on demand.
+- Simple editor: soundtrack, style, format, scene, theme, preview and export.
+- Advanced editor: slide order, duration, transition, text animation, photo crop/position, scene, audio tracks and narration timing.
+- Both full-screen photo treatment and collage layouts.
+- Autosave, undo/redo, clear selection states and safe recovery from interrupted edits.
 
-## 6. Questionnaire
+### Narration
+- Optional AI narration; off by default.
+- Multiple voice personalities: cinematic, friendly, energetic, emotional and playful.
+- Expose only voices, accents and languages actually supported by the selected provider.
+- Allow preview, script editing, speed/volume controls and per-chapter enable/disable.
+- Narration must be based only on the user's supplied answers and edited script. Never invent facts.
+- Disclose generated narration and comply with provider consent, privacy and retention requirements.
 
-The questionnaire contains eight sections. Most prompts are optional. Never pressure a user to disclose painful, intimate, medical, financial, political or otherwise sensitive details. Avoid implying that a person had a particular kind of experience.
+### Sharing and privacy
+- Private by default. Export locally where practical; cloud storage/sharing only with clear opt-in.
+- Explain local drafts are device/browser-local and are not cloud backups.
+- If cloud sharing is added, use unpredictable tokens, expiry/revocation, server-side access checks and strict field allowlists.
+- Never expose service-role or media-provider secrets in browser code.
+- Support deletion and clear retention information.
 
-### Section 1 — About you
-- Name or nickname (optional)
-- Recap year (2026 by default)
-- Location (optional)
-- Age range (optional; avoid collecting exact date of birth)
-- Profile photo (optional)
+## 5. Current MVP scope and implementation status
+The current application has a homepage, guided/full-form questionnaire, local draft persistence, deterministic recap builder, editable slide preview and browser Canvas PNG export. These are implemented in the repository, but still require end-to-end verification.
 
-### Section 2 — Your year
-- Describe the year in three words
-- Give the year a title
-- Overall mood / tone
-- What did you expect from the year?
+The following are planned, not implemented: MP4 rendering, animated preview export, music library/uploads, beat synchronisation, living video environments, advanced timeline, photo-to-video scene layouts, AI narration, multi-aspect-ratio rendering, cloud history and paid features.
 
-### Section 3 — Biggest moments
-- Biggest achievement or milestone
-- Proudest moment
-- Happiest moment
-- Favourite experience
-- What are you grateful for?
+The first flagship remains Personal Wrapped 2026. Friendship, Relationship, Creator and Business Wrapped are future editions.
 
-### Section 4 — Your people
-- People who made the year special (names/nicknames optional)
-- Who supported you?
-- A shared moment worth remembering
-- Someone you want to appreciate
+## 6. Questionnaire and story engine
+Keep the existing eight questionnaire sections and chapter concepts. Most prompts remain optional. Guided and full-form modes must preserve the same answers. The story pipeline remains deterministic:
 
-### Section 5 — The unexpected chapter
-- What surprised you?
-- A challenge you are comfortable mentioning (optional)
-- What changed unexpectedly?
+`answers → validate/normalise → detect available content → select chapters → compose grounded copy → choose scene/visual treatment → render`
 
-### Section 6 — Character development
-- Biggest lesson
-- Something you overcame (optional)
-- How have you changed?
-- A skill or habit you developed
+No AI or network dependency is required for factual story generation. Sparse answers should create a shorter, honest story rather than filler. Playful awards require evidence in actual answers.
 
-### Section 7 — Favourites
-- Song / artist
-- Film or series
-- Food
-- Place
-- Hobby or favourite experience
+## 7. Rendering architecture principles
+- Keep story data separate from presentation and rendering.
+- Use one canonical scene/slide model consumed by preview, PNG and video renderers.
+- Make aspect ratio, duration, motion preset, scene asset, photo layout, text layers and audio cues explicit typed properties.
+- Rendering must be deterministic for a given project and render configuration.
+- Do not use screen recording as the primary export pipeline.
+- Use a reliable server-side or managed render worker for MP4 output; evaluate browser rendering only for lightweight previews.
+- Keep media assets versioned and rights metadata attached.
+- Validate fonts, images, audio and video assets before render starts.
+- Add cancellation, progress reporting, retryable errors and render job status.
+- Provide graceful fallback to PNG exports when video rendering is unavailable.
 
-### Section 8 — Looking forward
-- A goal for the coming year
-- Something to leave behind
-- What are you hopeful about?
-- A message to your future self
+Detailed architecture and proposed milestones are in [cinematic-video-architecture.md](cinematic-video-architecture.md).
 
-Guided mode asks one question at a time. Full-form mode shows sections in an organised form/accordion. Switching modes must preserve all entered values. Users can go back, skip, and resume. Follow-up prompts may adapt to prior answers but must not block progress.
+## 8. Quality and acceptance criteria
+A release candidate must pass:
+- Guest journey on Android Chrome and desktop.
+- Guided/full-form answer persistence and draft recovery.
+- Sparse/typical/detailed story tests with no fabricated content.
+- All themes, photos and no-photo modes.
+- Slide editing, ordering and hiding.
+- PNG output dimensions and visual inspection with no clipped text or missing assets.
+- For video release: all three aspect ratios, audio sync, chapter audio, captions, transitions, cancellation, failed-job recovery, output playback and file integrity.
+- Reduced-motion and low-performance fallbacks.
+- Privacy, upload validation, access control and deletion checks.
+- No dead controls, false success messages, exposed secrets or unlicensed bundled media.
 
-## 7. Recap chapters and slide rules
-Eight standard chapter concepts:
-1. Your 2026
-2. Your Personality
-3. Your Biggest Win
-4. Core Memories
-5. The Plot Twist
-6. Character Development
-7. Your Awards
-8. Hello 2027
-
-The slide count is user-selected from 5 to 20. The engine may create multiple slides for rich chapters, but must not pad a sparse recap with empty or repetitive content. It may omit chapters without supporting answers. Keep an appropriate opening and closing. Allow users to add, hide, delete where safe, and reorder slides in the editor.
-
-Awards are playful labels inferred from actual answers, not objective measurements. Examples: Comeback Champion, Silent Achiever, Memory Collector, Risk Taker, Dream Chaser, Plot Twist Survivor and Growth Champion. Do not assign an award without evidence in the user's responses.
-
-## 8. Story engine requirements
-Use a deterministic pipeline:
-
-`answers → validate/normalise → detect available content → select chapters → compose template-based copy → apply theme → create slides`
-
-- No API key or network access is required for generation.
-- Never invent names, dates, events, metrics, achievements, emotions or relationships.
-- Do not infer sensitive personal traits.
-- Use neutral fallback wording only when it remains truthful.
-- Empty answers should result in omitted content, not fabricated filler.
-- Keep the original answers available so a user can regenerate or edit a slide.
-- Test the engine with sparse, typical and detailed answer sets.
-
-## 9. Generation modes
-- **Instant:** generate the recap quickly with a concise loading state.
-- **Cinematic:** present a more elaborate animated generation sequence.
-Both modes must use the exact same deterministic story output. Animation must not imply AI analysis or work that did not occur.
-
-## 10. Editing and export
-Editor:
-- Edit slide title and body copy.
-- Change theme.
-- Add, hide and reorder slides.
-- Regenerate slide text from the same answers.
-- Add, replace, crop and remove images.
-- Preview at full screen and at export dimensions.
-
-Export:
-- 1080 × 1920 portrait PNG.
-- Export one slide or all slides.
-- Wait for fonts and images to load before capture.
-- Avoid clipping, missing glyphs, unexpected backgrounds and incorrect image crops.
-- Exclude editor controls from exported images.
-- Provide actionable errors and a fallback if batch export fails.
-- Test on Android Chrome and desktop browsers.
-
-## 11. Sharing and privacy
-- Private by default.
-- No public link until the user explicitly chooses to share.
-- Use high-entropy, unpredictable share tokens; store only a hash where practical.
-- Share endpoint returns only approved recap fields.
-- Support expiry and revocation.
-- Validate ownership and access server-side.
-- Apply database row-level security (RLS) to private records.
-- Never expose Supabase service-role credentials in browser code.
-- Validate upload type, size and ownership; do not trust client MIME alone.
-- Rate-limit public endpoints and analytics.
-- Provide clear deletion behaviour.
-- Local guest drafts are stored on the user's device and are not a cloud backup. Explain this honestly.
-- Avoid collecting analytics that are unnecessary for the MVP.
-
-## 12. Technical architecture
-Recommended starting stack:
-- Next.js App Router + TypeScript
-- Tailwind CSS
-- Framer Motion
-- Lucide icons
-- React Hook Form + Zod
-- Supabase Postgres/Auth/Storage only where required
-- Vercel hosting
-- html-to-image or equivalent for PNG generation
-- Vitest + Playwright
-
-Suggested routes:
-- `/` homepage
-- `/create` creation entry
-- `/create/questions` questionnaire
-- `/create/themes` theme selection
-- `/create/length` slide count
-- `/create/generate` generation experience
-- `/recap/preview` preview
-- `/recap/edit` editor
-- `/r/[slug]` public share view
-- `/about`, `/privacy`, `/terms`, `/editions`
-
-Suggested data entities if cloud persistence is implemented:
-- `profiles`
-- `themes`
-- `recaps`
-- `recap_shares`
-- `analytics_events`
-
-Do not build a database before confirming which MVP features truly need cloud persistence. Guest creation must work without Supabase configuration. Use migrations for schema changes and document rollback considerations.
-
-## 13. Quality and acceptance criteria
-A release candidate is acceptable only when:
-- A guest can complete the core flow without creating an account.
-- Guided and full-form modes preserve the same answers.
-- Draft autosave and resume work reliably within documented browser limits.
-- Sparse answers do not create fabricated or repetitive slides.
-- Slide count remains within the selected 5–20 range, subject to a clear explanation if content cannot support the requested count.
-- All five themes render correctly.
-- Photo and no-photo modes both work.
-- Instant and cinematic modes produce identical story content.
-- Editing and reordering work.
-- PNG exports are correct at 1080 × 1920.
-- Sharing is private by default, opt-in, revocable and access-controlled.
-- Android and desktop layouts have no critical usability defects.
-- No secrets are committed and no critical security issues remain.
-- No visible control falsely claims to work.
-
-## 14. Launch approach
-December 30, 2026 is a target, not a reason to skip testing. If core privacy, accuracy, export or mobile requirements are not met, reduce scope or delay launch rather than ship unsafe or misleading functionality.
+## 9. Monetisation
+Keep core Personal Wrapped creation useful for free. Later options may include premium environment packs, premium themes, longer/higher-quality exports, cloud history and advanced customisation. Do not enable Paystack until entitlements, server-side payment verification, fulfilment, refunds and support flows are implemented and tested.
