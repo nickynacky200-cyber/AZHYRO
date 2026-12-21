@@ -19,3 +19,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+
+@keyframes azhyro-slow-zoom { from { transform: scale(1.02); } to { transform: scale(1.13); } }
+@keyframes azhyro-pan-left { from { transform: scale(1.12) translateX(2%); } to { transform: scale(1.12) translateX(-2%); } }
+@keyframes azhyro-pan-right { from { transform: scale(1.12) translateX(-2%); } to { transform: scale(1.12) translateX(2%); } }
+@keyframes azhyro-drift { 0%,100% { transform: scale(1.06) translate3d(0,0,0); } 50% { transform: scale(1.12) translate3d(-1%,1%,0); } }
+.azhyro-scene-motion { position:absolute; inset:0; background-size:cover; background-position:center; animation-duration:22s; animation-timing-function:ease-in-out; animation-iteration-count:infinite; will-change:transform; }
+.azhyro-scene-motion[data-motion="slow-zoom"] { animation-name:azhyro-slow-zoom; }
+.azhyro-scene-motion[data-motion="pan-left"] { animation-name:azhyro-pan-left; }
+.azhyro-scene-motion[data-motion="pan-right"] { animation-name:azhyro-pan-right; }
+.azhyro-scene-motion[data-motion="drift"] { animation-name:azhyro-drift; }
+@media (prefers-reduced-motion: reduce) { .azhyro-scene-motion { animation:none !important; transform:none !important; } }
