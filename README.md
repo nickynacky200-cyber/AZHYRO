@@ -1,57 +1,65 @@
 # AZHYRO
 ### Every year leaves a story.
 
-AZHYRO is a personalised year-in-review storytelling platform. It helps people turn their own answers, memories, milestones and photos into a beautiful, editable annual recap they can keep or share.
+AZHYRO is a personal storytelling studio. It turns a person's own reflections, memories, milestones and photos into an editable visual recap, with a roadmap toward cinematic, music-led video exports.
 
 **A Nexxo Tech product.** AZHYRO has its own independent product identity.
 
-## December 2026 MVP
-The first release focuses on **Personal Wrapped 2026**:
-- Guest-first creation; no account required.
-- Guided, one-question-at-a-time questionnaire or full-form mode.
-- Autosaved local draft and the ability to switch modes without losing answers.
-- Five themes: Electric, Golden Hour, Midnight, Soft Memories and Pop Culture.
-- Custom recap length (5–20 slides), selected from the user's actual answers.
-- Photo and no-photo experiences.
-- Instant and cinematic generation modes.
-- Editable slides, full-screen preview and 1080 × 1920 PNG exports.
-- Explicit opt-in sharing; private by default.
+## Current implementation
+The production app currently includes:
+- Responsive landing page and creation flow.
+- Guided and full-form questionnaire modes.
+- Local browser draft persistence.
+- Deterministic recap generation from user-provided answers.
+- Editable recap slides, theme selection, slide visibility and ordering.
+- Browser-based PNG export and sharing fallbacks.
 
-Future editions such as Friendship, Relationship, Creator and Business Wrapped are planned for later releases and are not part of the December MVP.
+The deployed application is at [azhyro.vercel.app](https://azhyro.vercel.app). A successful Vercel deployment confirms build/deployment status, not full end-to-end QA. See the roadmap for outstanding verification.
+
+## Product direction
+The flagship experience remains **Personal Wrapped 2026**. The next major product evolution is a cinematic video studio:
+- MP4 slideshow exports, animated preview and individual PNG slides.
+- Vertical 9:16, square 1:1 and landscape 16:9 formats.
+- Cinematic and energetic motion presets.
+- User-uploaded music and a properly licensed built-in music catalogue.
+- Automatic beat synchronisation with manual timing controls.
+- One main soundtrack with optional chapter-specific tracks.
+- Real photographic environments and optimised moving scenery.
+- Full-screen photos and collage layouts.
+- Optional AI narration with multiple voice personalities.
+- Simple editor by default and a more capable advanced timeline editor.
+
+These video capabilities are **planned, not yet implemented**. Do not present controls for them as working until each feature is built and tested.
 
 ## Product principles
 1. **Truthful storytelling:** never invent memories, statistics, achievements, people or events.
-2. **User control:** optional questions, skip/back, edit, reorder, remove and delete.
+2. **User control:** optional questions, skip/back, edit, reorder, hide and delete.
 3. **Privacy first:** private by default; sharing is deliberate, revocable and limited.
-4. **Guest-first:** the core creation flow must work without sign-up or cloud persistence.
+4. **Guest-first:** core creation works without sign-up or cloud persistence.
 5. **Accessible and responsive:** mobile-first, comfortable on Android and desktop.
-6. **No fake functionality:** clearly label unfinished features; do not simulate successful exports, uploads or sharing.
+6. **No fake functionality:** clearly label unfinished features; never simulate successful exports, uploads or sharing.
+7. **Rights-aware media:** use licensed music, narration and visual assets; users must have rights to uploaded media.
+8. **Performance-aware visuals:** optimise video loops, image sizes and rendering for mobile devices and variable network quality.
 
-## Proposed stack
-- Next.js App Router, TypeScript and Tailwind CSS
-- Framer Motion and Lucide icons
-- React Hook Form and Zod
-- Supabase (Postgres, Auth and Storage only where needed)
-- Vercel
-- html-to-image or a maintained equivalent for PNG export
-- Vitest and Playwright
+## Current stack
+- Next.js App Router, TypeScript and React
+- Tailwind CSS
+- Framer Motion and Lucide
+- Vercel deployment
+- Deterministic recap builder and browser Canvas PNG renderer
 
-Treat this stack as the approved starting point, but inspect the repository and current dependency versions before making changes.
+Potential future additions (evaluate before adopting): schema validation, unit/e2e testing, object storage for uploads, a server-side or managed video-rendering pipeline, licensed media catalogue and narration provider. Do not add secrets to Git or expose privileged keys in browser code.
 
-## Getting started
-The repository currently contains the product documentation. Application scaffolding is the first implementation milestone.
-
+## Local development
 1. Install a supported Node.js LTS version.
-2. Install dependencies after the Next.js app has been scaffolded: `npm install`.
-3. Copy `.env.example` to `.env.local` when backend integration is introduced.
-4. Run `npm run dev`.
+2. Install dependencies: `npm install`.
+3. Run `npm run dev`.
+4. Run `npm run build` before proposing a release.
 
-Do not add real secrets to Git. Guest creation and the deterministic story engine should work without Supabase credentials.
+No Supabase credentials are required for the current guest-first local creation flow.
 
 ## Documentation
 - [Product specification](docs/product-spec.md)
 - [Development roadmap](docs/roadmap.md)
-- [Claude Code/build instructions](CLAUDE.md)
-
-## Status
-**Planning / foundation.** No production application functionality is claimed yet.
+- [Cinematic video architecture](docs/cinematic-video-architecture.md)
+- [Claude/build instructions](CLAUDE.md)
