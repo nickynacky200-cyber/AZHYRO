@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  background-color: #07050f;
+  background-image: radial-gradient(900px 500px at 15% -5%, rgba(124,58,237,.22), transparent 60%), radial-gradient(700px 500px at 95% 20%, rgba(255,95,168,.10), transparent 60%);
+  color: #f4f1ff; overflow-x: hidden;
+}
+:focus-visible { outline: 2px solid #b57cff; outline-offset: 3px; border-radius: 8px; }
+@layer components {
+  .grad-text { @apply bg-brand-text bg-clip-text text-transparent; }
+  .btn-primary { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-brand-btn px-6 text-sm font-semibold text-white shadow-[0_8px_30px_-8px_rgba(168,85,247,.7)] transition hover:brightness-110 active:scale-[.98]; }
+  .btn-ghost { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-violet-azh/60 bg-white/[0.03] px-5 text-sm font-medium text-white transition hover:bg-white/[0.08]; }
+  .glass { @apply rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur-xl; }
+  .container-azh { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
