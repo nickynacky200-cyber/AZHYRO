@@ -31,3 +31,45 @@ body {
 .azhyro-scene-motion[data-motion="pan-right"] { animation-name:azhyro-pan-right; }
 .azhyro-scene-motion[data-motion="drift"] { animation-name:azhyro-drift; }
 @media (prefers-reduced-motion: reduce) { .azhyro-scene-motion { animation:none !important; transform:none !important; } }
+
+
+/* AZHYRO storybook treatment */
+@keyframes azhyro-page-enter {
+  0% { opacity: .35; transform: perspective(1800px) rotateY(-13deg) translateX(18px) scale(.985); filter: brightness(.72); }
+  65% { opacity: 1; transform: perspective(1800px) rotateY(3deg) translateX(-2px) scale(1); filter: brightness(1.08); }
+  100% { opacity: 1; transform: perspective(1800px) rotateY(0) translateX(0) scale(1); filter: brightness(1); }
+}
+.azhyro-book-page {
+  isolation: isolate;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  animation: azhyro-page-enter .82s cubic-bezier(.2,.72,.2,1) both;
+  box-shadow: inset 12px 0 22px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.08), 0 24px 70px rgba(0,0,0,.38);
+}
+.azhyro-book-page::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 13px;
+  background: linear-gradient(90deg, rgba(0,0,0,.58), rgba(255,255,255,.12), transparent);
+}
+.azhyro-book-page::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  right: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 7px;
+  border-radius: 0 8px 8px 0;
+  background: repeating-linear-gradient(180deg, rgba(255,255,255,.26) 0 1px, rgba(0,0,0,.18) 1px 3px);
+  opacity: .62;
+}
+@media (prefers-reduced-motion: reduce) {
+  .azhyro-book-page { animation: none; }
+}
