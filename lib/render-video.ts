@@ -65,12 +65,12 @@ async function prepareAudio(
 export async function exportStoryMp4(options: VideoExportOptions): Promise<Blob> {
   const { slides, themeId, aspect, scenes, durations, transitions, photoUrl, audioBlob, onProgress } = options;
   if (!slides.length) throw new Error("There are no visible chapters to export.");
-  if (!("VideoEncoder" in window) || !("AudioEncoder" in window)) {
+  if (!("VideoEncoder" in window) || (audioBlob && !("AudioEncoder" in window))) {
     throw new Error("MP4 export needs a modern browser with WebCodecs. Update Chrome or try a supported desktop browser.");
   }
   const { width, height } = dimensions[aspect];
   const durationMs = slides.reduce((sum, slide) => sum + (durations[slide.id] ?? 5000), 0);
-  if (durationMs > 120_000) throw new Error("This first MP4 exporter is limited to 2 minutes to protect phone memory. Shorten the story and try again.");
+  if (durationMs > 90_000) throw new Error("This first MP4 exporter is limited to 2 minutes to protect phone memory. Shorten the story and try again.");
   const fps = 30;
   const totalFrames = Math.ceil((durationMs / 1000) * fps);
   const canvas = document.createElement("canvas");
@@ -144,8 +144,10 @@ export async function exportStoryMp4(options: VideoExportOptions): Promise<Blob>
         ctx.drawImage(image, (width - dw) / 2 + xOffset, (height - dh) / 2, dw, dh);
         ctx.restore();
       };
-      if (isTransition && transition === "dissolve") draw(bitmaps[slideIndex - 1], 1 - progress);
-      if (isTransition && transition === "fade") {
+      if (isTransition && transition === "dissolve") {
+        draw(bitmaps[slideIndex - 1], 1 - progress);
+        draw(bitmap, progress);
+      } else if (isTransition && transition === "fade") {
         draw(bitmap, 1);
         ctx.fillStyle = "rgba(0,0,0," + (1 - progress) + ")";
         ctx.fillRect(0, 0, width, height);
