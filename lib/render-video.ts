@@ -8,7 +8,7 @@ export type VideoExportOptions = {
   aspect: RenderAspect;
   scenes: Record<string, RenderScene>;
   durations: Record<string, number>;
-  transitions: Record<string, "fade" | "dissolve" | "cut" | "wipe">;
+  transitions: Record<string, "fade" | "dissolve" | "cut" | "wipe" | "page-turn">;
   photoUrl?: string;
   audioBlob?: Blob;
   audioVolume?: number;
@@ -117,12 +117,12 @@ export async function exportStoryMp4(options: VideoExportOptions): Promise<Blob>
       const time = frame / fps;
       let slideIndex = slideStarts.length - 1;
       for (let i = 0; i < slideStarts.length; i++) {
-        if (time < slideStarts[i] + (durations[slides[i].id] ?? 5000) / 1000) { slideIndex = i; break; }
+        if (storyTime < slideStarts[i] + (durations[slides[i].id] ?? 5000) / 1000) { slideIndex = i; break; }
       }
       const slide = slides[slideIndex];
       const slideStart = slideStarts[slideIndex];
       const slideDuration = (durations[slide.id] ?? 5000) / 1000;
-      const localTime = time - slideStart;
+      const localTime = storyTime - slideStart;
       const transition = transitions[slide.id] ?? (slideIndex === 0 ? "fade" : "dissolve");
       const isTransition = slideIndex > 0 && transition !== "cut" && localTime < transitionSeconds;
       const progress = isTransition ? Math.min(1, localTime / transitionSeconds) : 1;
