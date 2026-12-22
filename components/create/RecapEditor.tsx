@@ -6,7 +6,6 @@ import {DRAFT_KEY,themes,type Answers} from "@/lib/questionnaire";
 import {buildRecap,type RecapSlide} from "@/lib/recap";
 import {renderSlidePng} from "@/lib/render-recap";
 import {cinematicScenes,getScene,suggestedScene} from "@/lib/scenes";
-import {createStoryProject} from "@/lib/story-project";
 import {getRecapPhoto} from "@/lib/photo-store";
 type Draft={answers:Answers;theme:string;slideCount:number;photoMode?:"with"|"without"};
 const EDIT_KEY="azhyro:personal-wrapped:recap:v1";
@@ -16,7 +15,7 @@ export default function RecapEditor(){
  useEffect(()=>{if(ready)try{localStorage.setItem(EDIT_KEY,JSON.stringify({slides,theme,sceneBySlide,updatedAt:Date.now()}));}catch{setMessage("Browser storage is full. Export your work before closing this page.");}},[slides,theme,sceneBySlide,aspect,ready]);
  useEffect(()=>{let active=true;const raw=localStorage.getItem(DRAFT_KEY);const photoMode=raw?(JSON.parse(raw) as Draft).photoMode:"without";if(photoMode==="with")getRecapPhoto().then(blob=>{if(active&&blob)setPhotoUrl(URL.createObjectURL(blob));}).catch(()=>{});return()=>{active=false;};},[]);
  useEffect(()=>()=>{if(photoUrl)URL.revokeObjectURL(photoUrl);},[photoUrl]);
- const visible=useMemo(()=>slides.filter(s=>s.visible),[slides]);const current=visible[selected]??visible[0];const palette=themes.find(t=>t.id===theme)??themes[0];const activeScene=current?getScene(sceneBySlide[current.id]??suggestedScene(current.kind).id):cinematicScenes[0];const storyProject=useMemo(()=>createStoryProject(visible,theme),[visible,theme]);
+ const visible=useMemo(()=>slides.filter(s=>s.visible),[slides]);const current=visible[selected]??visible[0];const palette=themes.find(t=>t.id===theme)??themes[0];const activeScene=current?getScene(sceneBySlide[current.id]??suggestedScene(current.kind).id):cinematicScenes[0];
  const update=(id:string,patch:Partial<RecapSlide>)=>setSlides(old=>old.map(s=>s.id===id?{...s,...patch}:s));
  const reorder=(id:string,dir:number)=>setSlides(old=>{const next=[...old];const i=next.findIndex(s=>s.id===id);let j=i+dir;while(j>=0&&j<next.length&&!next[j].visible)j+=dir;if(j<0||j>=next.length)return old;[next[i],next[j]]=[next[j],next[i]];return next;});
  const exportOne=async()=>{if(!current)return;setBusy(true);try{const blob=await renderSlidePng(current,selected,visible.length,theme,activeScene,photoUrl||undefined,aspect);const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="azhyro-slide-"+String(selected+1).padStart(2,"0")+".png";a.click();URL.revokeObjectURL(url);setMessage("PNG exported.");}catch(e){setMessage(e instanceof Error?e.message:"Export failed.");}finally{setBusy(false);}};
