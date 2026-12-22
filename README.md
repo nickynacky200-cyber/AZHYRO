@@ -13,6 +13,7 @@ The production app currently includes:
 - Deterministic recap generation from user-provided answers.
 - Editable recap slides, theme selection, slide visibility and ordering.
 - Browser-based PNG export and sharing fallbacks.
+- Experimental in-browser MP4 export using Mediabunny/WebCodecs, with scene cards, transitions, 30 FPS encoding and optional locally stored main-track audio.
 
 The deployed application is at [azhyro.vercel.app](https://azhyro.vercel.app). A successful Vercel deployment confirms build/deployment status, not full end-to-end QA. See the roadmap for outstanding verification.
 
@@ -29,7 +30,7 @@ The flagship experience remains **Personal Wrapped 2026**. The next major produc
 - Optional AI narration with multiple voice personalities.
 - Simple editor by default and a more capable advanced timeline editor.
 
-These video capabilities are **planned, not yet implemented**. Do not present controls for them as working until each feature is built and tested.
+The first MP4 export path is now implemented as a **device-side experimental renderer**. It creates MP4 in the browser using WebCodecs, supports the selected aspect ratio, chapter timing/transitions and optional main-track music with fades. It is limited to 90 seconds and depends on browser codec support and available device memory. It is not a server render worker and has not yet passed end-to-end device QA. Built-in licensed music, chapter-specific tracks, automatic beat-sync, live environment video loops, narration and a server-side queued rendering service remain unimplemented.
 
 ## Product principles
 1. **Truthful storytelling:** never invent memories, statistics, achievements, people or events.
