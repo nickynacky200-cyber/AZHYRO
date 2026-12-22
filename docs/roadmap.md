@@ -40,7 +40,7 @@ Complete and verify each milestone before moving on. Do not ship video controls 
 - [ ] Add user audio upload, trim and preview.
 - [ ] Create a licensed built-in track catalogue with explicit permitted use.
 - [ ] Support one main track and optional chapter-specific cues.
-- [ ] Implement fades, volume controls and audio mixing.
+- [x] Add main-track volume and fade-in/fade-out values to the experimental MP4 export.\n- [ ] Add chapter-track mixing and narration ducking.
 - [ ] Add beat detection for automatic sync.
 - [ ] Add manual beat markers and transition timing in advanced editor.
 - [ ] Validate audio timing against rendered preview.
